@@ -1,4 +1,7 @@
-import { EMPTY_STAY_MESSAGE, type EmptyDayCard as EmptyDayCardData } from "../../schema.ts";
+import {
+  EMPTY_STAY_MESSAGE,
+  type EmptyDayCard as EmptyDayCardData,
+} from "../../lib/day-card-types.ts";
 import { formatDayDate } from "./FilledDayCard.tsx";
 
 export interface EmptyDayCardProps {

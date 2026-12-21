@@ -4,20 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "verify": "node --experimental-strip-types sample-day.ts",
     "verify:mei": "node --experimental-strip-types mei-days.ts",
+    "verify:eval": "node --experimental-strip-types scripts/verify-eval.ts",
     "chat": "node --experimental-strip-types chat-route.ts"
   },
   "dependencies": {
     "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "ai": "^7.1.16",
     "dotenv": "^18.0.10",
+    "next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
-    "react": "^19.3.1",
     "typescript": "^7.1.2"
   }
 }
