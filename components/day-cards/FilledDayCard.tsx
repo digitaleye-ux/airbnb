@@ -1,4 +1,4 @@
-pimport type { DayCard, ExperienceCard, FilledDayCard as FilledDayCardData, StayCard } from "../../schema.ts";
+import type { DayCard, ExperienceCard, FilledDayCard as FilledDayCardData, StayCard } from "../../schema.ts";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
 const MONTHS = [
