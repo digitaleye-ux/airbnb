@@ -1,0 +1,27 @@
+# Airbnb Kyoto Stays and Experiences Snapshot — Zod Schema
+
+Zod schema and validated sample day built strictly from `Airbnb Kyoto Stays and Experiences Snapshot.csv` as the only source of data.
+
+## Key Prompt
+
+> Read the file Airbnb Kyoto Stays and Experiences Snapshot and it's only source of data. Every stay and experience must have a listing_id that exists in the file. Reject any id that isn't there. Show a listing only if trip start is on or after available_from and trip end is on or before available_to. example: 2026-11-28  passes and 2026-11-22 fails. The empty card-message should be We do not have any available stay for your selected date. Please change the neighborhood or date to find a suitable stay.
+>
+> Stay section of the filled day card should show: listing_type, listing_id, category, name, short_description, price, price_basis.
+>
+> Experience section of the filled day card should show: listing_type, listing_id, category, name, short_description, price, price_basis, max_guests, duration_hours, start_time, review_count, rating.
+>
+> You need to build a Zod schema file and a sample day made from real ids in the file.
+
+## Files
+
+- `Airbnb Kyoto Stays and Experiences Snapshot.csv` — Sole source of data (420 listings: 260 stays, 160 experiences).
+- `snapshot.ts` — RFC-4180 CSV parser loading the snapshot file.
+- `schema.ts` — Zod schemas (`SnapshotRowSchema`, `StayCardSchema`, `ExperienceCardSchema`, `createDayCardSchema`) enforcing ID existence, snapshot field parity, date-window availability, and the required empty-card message.
+- `sample-day.ts` — Sample Gion day built from real snapshot IDs (`KYO-S-0174`, `KYO-E-0130`, `KYO-E-0101`), plus verification checks for `2026-11-28` (pass), `2026-11-22` (fail / empty card), and unknown ID rejection (`KYO-S-9999`).
+
+## Run Verification
+
+```bash
+npm install
+npm run verify
+```
