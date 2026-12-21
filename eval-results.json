@@ -1,0 +1,344 @@
+{
+  "endpoint": "https://airbnb-kyoto.vercel.app/api/chat",
+  "runAt": "2026-12-21T16:33:30.830Z",
+  "results": [
+    {
+      "requestId": "REQ-01",
+      "requestText": "Two of us in Kyoto 15-17 Dec, first time here, we want temples and a cheap machiya, nothing fancy",
+      "expectedDays": 3,
+      "httpStatus": 200,
+      "durationMs": 117339,
+      "filled": 3,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [
+        "KYO-S-0271",
+        "KYO-S-0271",
+        "KYO-S-0271"
+      ],
+      "experienceIds": [
+        "KYO-E-0174",
+        "KYO-E-0167",
+        "KYO-E-0177",
+        "KYO-E-0186"
+      ],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-02",
+      "requestText": "Just me, one day in Kyoto on 18 Dec, pack it with food and a tea ceremony if there is time",
+      "expectedDays": 1,
+      "httpStatus": 0,
+      "durationMs": 120004,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-03",
+      "requestText": "Family of four, 16-19 December, kids are 8 and 11, need one place to sleep near Kyoto Station and easy walks",
+      "expectedDays": 4,
+      "httpStatus": 200,
+      "durationMs": 55160,
+      "filled": 4,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [
+        "KYO-S-0286",
+        "KYO-S-0286",
+        "KYO-S-0286",
+        "KYO-S-0286"
+      ],
+      "experienceIds": [
+        "KYO-E-0186",
+        "KYO-E-0187"
+      ],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-04",
+      "requestText": "Anniversary trip 19-21 Dec, two guests, looking for a proper ryokan with dinner and a garden to sit in",
+      "expectedDays": 3,
+      "httpStatus": 0,
+      "durationMs": 120014,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-05",
+      "requestText": "Solo trip 20-21 Dec, staying out in Sagano, quiet and lots of gardens please",
+      "expectedDays": 2,
+      "httpStatus": 200,
+      "durationMs": 1056,
+      "filled": 0,
+      "empty": 2,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-06",
+      "requestText": "Six of us, 17-19 Dec, we want to be in Arashiyama the whole time and do a cooking class together",
+      "expectedDays": 3,
+      "httpStatus": 200,
+      "durationMs": 755,
+      "filled": 0,
+      "empty": 3,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-07",
+      "requestText": "Couple, the weekend of the 19th, Gion if we can afford it, otherwise anywhere with good food nearby",
+      "expectedDays": 2,
+      "httpStatus": 0,
+      "durationMs": 120004,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-08",
+      "requestText": "Three friends, 15-18 Dec, keep the stay under 120 USD a night and squeeze in a walking tour",
+      "expectedDays": 4,
+      "httpStatus": 200,
+      "durationMs": 120008,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-09",
+      "requestText": "Kyoto on the cheap, 16-18 December, two of us, temples in the morning and street food at night",
+      "expectedDays": 3,
+      "httpStatus": 0,
+      "durationMs": 120001,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-10",
+      "requestText": "Two of us 21-22 Dec, we would like Kitayama, the cedar forest side, and somewhere with a hot bath",
+      "expectedDays": 2,
+      "httpStatus": 200,
+      "durationMs": 232,
+      "filled": 0,
+      "empty": 2,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-11",
+      "requestText": "Solo, 15-16 Dec, mainly interested in craft workshops, pottery or indigo dyeing, a guesthouse is fine",
+      "expectedDays": 2,
+      "httpStatus": 0,
+      "durationMs": 120001,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-12",
+      "requestText": "Five of us including grandparents, 18-20 Dec, no long walks, something central near Kawaramachi",
+      "expectedDays": 3,
+      "httpStatus": 200,
+      "durationMs": 130,
+      "filled": 0,
+      "empty": 3,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-13",
+      "requestText": "Three days in Kyoto before Christmas for two people, 16th to the 18th, surprise us",
+      "expectedDays": 3,
+      "httpStatus": 0,
+      "durationMs": 120001,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-14",
+      "requestText": "Four of us want Arashiyama 21-23 December, bamboo grove early and a kaiseki dinner one evening",
+      "expectedDays": 3,
+      "httpStatus": 200,
+      "durationMs": 121,
+      "filled": 0,
+      "empty": 3,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-15",
+      "requestText": "Couple, 17-18 Dec, sake tasting in Fushimi and the torii gates before the crowds",
+      "expectedDays": 2,
+      "httpStatus": 200,
+      "durationMs": 78139,
+      "filled": 1,
+      "empty": 0,
+      "rejected": 1,
+      "errors": [
+        "Expected ',' or '}' after property value in JSON at position 714 (line 1 column 715)"
+      ],
+      "stayIds": [
+        "KYO-S-0295"
+      ],
+      "experienceIds": [
+        "KYO-E-0174"
+      ],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-16",
+      "requestText": "Solo and broke, 19-21 Dec, under 8000 yen a night, temples and anything free",
+      "expectedDays": 3,
+      "httpStatus": 0,
+      "durationMs": 120002,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-17",
+      "requestText": "Two of us 15-17 Dec, kimono walk through Higashiyama and a tea ceremony on the second day",
+      "expectedDays": 3,
+      "httpStatus": 0,
+      "durationMs": 120005,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The operation was aborted due to timeout"
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-18",
+      "requestText": "Four coworkers, 16-19 Dec, mostly here to eat, a food tour each day and one apartment we can share",
+      "expectedDays": 4,
+      "httpStatus": 200,
+      "durationMs": 112028,
+      "filled": 4,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [
+        "KYO-S-0261",
+        "KYO-S-0261",
+        "KYO-S-0261",
+        "KYO-S-0261"
+      ],
+      "experienceIds": [
+        "KYO-E-0185",
+        "KYO-E-0175"
+      ],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-19",
+      "requestText": "Two of us 20-22 Dec, textile workshops in Nishijin and quiet evenings, moderate budget",
+      "expectedDays": 3,
+      "httpStatus": 200,
+      "durationMs": 48904,
+      "filled": 3,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [],
+      "stayIds": [
+        "KYO-S-0301",
+        "KYO-S-0301",
+        "KYO-S-0301"
+      ],
+      "experienceIds": [
+        "KYO-E-0184",
+        "KYO-E-0163"
+      ],
+      "duplicateExperienceIds": []
+    },
+    {
+      "requestId": "REQ-20",
+      "requestText": "Just me, 21-22 Dec, booking late, anywhere in Kyoto with a hotel room and one good walking tour",
+      "expectedDays": 2,
+      "httpStatus": 200,
+      "durationMs": 55433,
+      "filled": 0,
+      "empty": 0,
+      "rejected": 0,
+      "errors": [
+        "The model did not return any schema-valid day cards from the snapshot. Please try again."
+      ],
+      "stayIds": [],
+      "experienceIds": [],
+      "duplicateExperienceIds": []
+    }
+  ]
+}

@@ -10,6 +10,7 @@
     "verify": "node --experimental-strip-types sample-day.ts",
     "verify:mei": "node --experimental-strip-types mei-days.ts",
     "verify:eval": "node --experimental-strip-types scripts/verify-eval.ts",
+    "eval:live": "node --experimental-strip-types scripts/run-eval-requests.ts",
     "chat": "node --experimental-strip-types chat-route.ts"
   },
   "dependencies": {

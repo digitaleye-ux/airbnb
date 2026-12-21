@@ -1,5 +1,5 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { streamText } from "ai";
+import { generateText, streamText } from "ai";
 import { z } from "zod";
 import {
   createEvalDayCardSchema,
@@ -212,54 +212,82 @@ export async function POST(request: Request): Promise<Response> {
   const readable = new ReadableStream({
     async start(controller) {
       let buffer = "";
-      let emittedCount = 0;
       const usedExperienceIds = new Set<string>();
+      const validDates = new Set<string>();
+      const rejectionErrorsByDate = new Map<string, string>();
+      let lastRejectionError = "";
 
-      const emitLine = (rawLine: string) => {
+      const emitValidCard = (card: EvalDayCard) => {
+        let outputCard = card;
+        if (outputCard.status === "filled") {
+          const uniqueExperiences = outputCard.experiences.filter((exp) => {
+            if (usedExperienceIds.has(exp.listing_id)) {
+              return false;
+            }
+            usedExperienceIds.add(exp.listing_id);
+            return true;
+          });
+          outputCard = {
+            ...outputCard,
+            experiences: uniqueExperiences,
+          };
+        }
+        validDates.add(outputCard.date);
+        controller.enqueue(encoder.encode(`${JSON.stringify(outputCard)}\n`));
+      };
+
+      const emitEmptyFallback = (date: string) => {
+        const emptyCard: EvalDayCard = {
+          status: "empty",
+          date,
+          trip_start: tripStart,
+          trip_end: tripEnd,
+          neighborhood: exactNeighborhood ?? "Kyoto",
+          message: EMPTY_STAY_MESSAGE,
+          stay: null,
+          experiences: [],
+        };
+        validDates.add(date);
+        controller.enqueue(encoder.encode(`${JSON.stringify(emptyCard)}\n`));
+      };
+
+      const validateAndEmit = (rawLine: string, reportRejected: boolean): boolean => {
         const trimmed = rawLine.trim();
-        if (!trimmed || trimmed.startsWith("```")) return;
+        if (!trimmed || trimmed.startsWith("```")) return false;
         try {
-          const parsedJson = JSON.parse(trimmed);
+          const parsedJson = JSON.parse(trimmed) as Record<string, unknown>;
           const checked = DayCardSchema.safeParse(parsedJson);
           if (checked.success) {
-            let outputCard = checked.data;
-            if (outputCard.status === "filled") {
-              const uniqueExperiences = outputCard.experiences.filter((exp) => {
-                if (usedExperienceIds.has(exp.listing_id)) {
-                  return false;
-                }
-                usedExperienceIds.add(exp.listing_id);
-                return true;
-              });
-              outputCard = {
-                ...outputCard,
-                experiences: uniqueExperiences,
-              };
-            }
-            emittedCount++;
-            controller.enqueue(
-              encoder.encode(`${JSON.stringify(outputCard)}\n`)
-            );
-          } else {
-            const detail = checked.error.issues
-              .map((i) => `${i.path.join(".")}: ${i.message}`)
-              .join("; ");
+            emitValidCard(checked.data);
+            return true;
+          }
+          const detail = checked.error.issues
+            .map((i) => `${i.path.join(".")}: ${i.message}`)
+            .join("; ");
+          lastRejectionError = detail;
+          if (typeof parsedJson.date === "string") {
+            rejectionErrorsByDate.set(parsedJson.date, detail);
+          }
+          if (reportRejected) {
             controller.enqueue(
               encoder.encode(
                 `${JSON.stringify({ status: "rejected", error: detail })}\n`
               )
             );
           }
+          return false;
         } catch (err) {
-          controller.enqueue(
-            encoder.encode(
-              `${JSON.stringify({
-                status: "rejected",
-                error:
-                  err instanceof Error ? err.message : "Invalid NDJSON line",
-              })}\n`
-            )
-          );
+          const detail =
+            err instanceof Error ? err.message : "Invalid NDJSON line";
+          lastRejectionError = detail;
+          if (reportRejected) {
+            controller.enqueue(
+              encoder.encode(
+                `${JSON.stringify({ status: "rejected", error: detail })}\n`
+              )
+            );
+          }
+          return false;
         }
       };
 
@@ -276,27 +304,65 @@ export async function POST(request: Request): Promise<Response> {
           while (newlineIndex !== -1) {
             const line = buffer.slice(0, newlineIndex);
             buffer = buffer.slice(newlineIndex + 1);
-            emitLine(line);
+            validateAndEmit(line, true);
             newlineIndex = buffer.indexOf("\n");
           }
         }
 
         if (buffer.trim()) {
-          emitLine(buffer);
+          validateAndEmit(buffer, true);
         }
 
-        if (emittedCount === 0) {
-          controller.enqueue(
-            encoder.encode(
-              `${JSON.stringify({
-                status: "error",
-                error:
-                  "The model did not return any schema-valid day cards from the snapshot. Please try again.",
-              })}\n`
-            )
-          );
+        // Retry each missing date once with the validation error attached.
+        // If it still fails, emit an empty day card so the day never vanishes.
+        const missingDates = tripDates.filter((d) => !validDates.has(d));
+        for (const missingDate of missingDates) {
+          const priorError =
+            rejectionErrorsByDate.get(missingDate) ||
+            lastRejectionError ||
+            "No valid card was returned for this date.";
+          const alreadyUsed = Array.from(usedExperienceIds);
+          const retryPrompt = `${userMessage}
+
+Return ONLY ONE single valid NDJSON day-card object for date "${missingDate}" (no markdown fences, no extra text).
+Previous attempt failed validation: ${priorError}${
+            alreadyUsed.length > 0
+              ? `\nDo NOT reuse these experience listing_ids already assigned to earlier days: ${alreadyUsed.join(", ")}. If no other qualifying experience remains, use "experiences": [].`
+              : ""
+          }`;
+
+          let recovered = false;
+          try {
+            const { text } = await generateText({
+              model: openrouter(DEFAULT_MODEL),
+              system: systemPrompt,
+              prompt: retryPrompt,
+            });
+            const candidateLines = text
+              .split("\n")
+              .map((l) => l.trim())
+              .filter((l) => l && !l.startsWith("```"));
+            for (const candidate of candidateLines) {
+              if (validateAndEmit(candidate, false)) {
+                recovered = true;
+                break;
+              }
+            }
+          } catch {
+            // Fall through to empty fallback below.
+          }
+
+          if (!recovered && !validDates.has(missingDate)) {
+            emitEmptyFallback(missingDate);
+          }
         }
       } catch (err) {
+        // Fill any remaining missing dates with empty cards before closing.
+        for (const date of tripDates) {
+          if (!validDates.has(date)) {
+            emitEmptyFallback(date);
+          }
+        }
         controller.enqueue(
           encoder.encode(
             `${JSON.stringify({
