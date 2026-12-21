@@ -1,6 +1,6 @@
 # Airbnb Kyoto Stays and Experiences Snapshot — Zod Schema
 
-Zod schema and validated sample day built strictly from `Airbnb Kyoto Stays and Experiences Snapshot.csv` as the only source of data.
+Zod schema, validated sample day, prompt note, and Mei's three-day Kyoto cards (NDJSON) built strictly from `Airbnb Kyoto Stays and Experiences Snapshot.csv` as the only source of data.
 
 ## Key Prompt
 
@@ -18,10 +18,14 @@ Zod schema and validated sample day built strictly from `Airbnb Kyoto Stays and 
 - `snapshot.ts` — RFC-4180 CSV parser loading the snapshot file.
 - `schema.ts` — Zod schemas (`SnapshotRowSchema`, `StayCardSchema`, `ExperienceCardSchema`, `createDayCardSchema`) enforcing ID existence, snapshot field parity, date-window availability, and the required empty-card message.
 - `sample-day.ts` — Sample Gion day built from real snapshot IDs (`KYO-S-0174`, `KYO-E-0130`, `KYO-E-0101`), plus verification checks for `2026-11-28` (pass), `2026-11-22` (fail / empty card), and unknown ID rejection (`KYO-S-9999`).
+- `mei-days.ts` — Validates and generates Mei's 3-day Kyoto itinerary (`2026-11-28` to `2026-11-30`) across Gion, Higashiyama, and Arashiyama as newline-delimited JSON.
+- `mei-three-day-cards.ndjson` — Mei's three schema-valid day cards (one complete JSON object per line, Day 1 → Day 2 → Day 3).
+- `PROMPT.md` — Full prompt note including the sole-source rule, CSV-grounded day card rules, and NDJSON streaming instruction.
 
 ## Run Verification
 
 ```bash
 npm install
 npm run verify
+npm run verify:mei
 ```

@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "verify": "node --experimental-strip-types sample-day.ts"
+    "verify": "node --experimental-strip-types sample-day.ts",
+    "verify:mei": "node --experimental-strip-types mei-days.ts"
   },
   "dependencies": {
     "zod": "^3.24.2"
