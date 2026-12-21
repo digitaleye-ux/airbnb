@@ -61,7 +61,7 @@ export function ChatItineraryClient({
 
     const trimmed = userMessage.trim();
     if (!trimmed) {
-      setErrorMessage("Please describe your Kyoto trip request.");
+      setErrorMessage("Describe your Kyoto trip first.");
       messageRef.current?.focus();
       return;
     }
@@ -74,7 +74,7 @@ export function ChatItineraryClient({
 
     if (dates.length === 0) {
       setErrorMessage(
-        `Please include your trip dates in the message (snapshot spans ${snapshotMinDate} to ${snapshotMaxDate}, e.g. "Two of us in Gion 15-17 Dec").`
+        `Add dates to your request (${snapshotMinDate} to ${snapshotMaxDate}). For example: "Two of us in Gion, 15–17 Dec."`
       );
       messageRef.current?.focus();
       return;
@@ -109,12 +109,12 @@ export function ChatItineraryClient({
       });
 
       if (!response.ok) {
-        let serverError = `Request failed (${response.status})`;
+        let serverError = `Could not load your itinerary (${response.status}).`;
         try {
           const data = (await response.json()) as { error?: string };
           if (data.error) serverError = data.error;
         } catch {
-          // Keep generic message when error body is not JSON.
+          // Keep fallback message when error body is not JSON.
         }
         setSlots([]);
         setErrorMessage(serverError);
@@ -123,7 +123,7 @@ export function ChatItineraryClient({
 
       if (!response.body) {
         setSlots([]);
-        setErrorMessage("Streaming response body was unavailable.");
+        setErrorMessage("No response arrived. Try again.");
         return;
       }
 
@@ -141,7 +141,7 @@ export function ChatItineraryClient({
         } catch {
           setRejectedWarnings((prev) => [
             ...prev,
-            "Skipped a malformed NDJSON line.",
+            "Skipped an unreadable day entry.",
           ]);
           return;
         }
@@ -176,13 +176,13 @@ export function ChatItineraryClient({
           const msg =
             typeof parsedLine.error === "string"
               ? parsedLine.error
-              : "A streamed day card failed snapshot validation.";
+              : "A day didn't match the snapshot listings and was skipped.";
           setRejectedWarnings((prev) => [...prev, msg]);
         } else if (parsedLine.status === "error") {
           const msg =
             typeof parsedLine.error === "string"
               ? parsedLine.error
-              : "Streaming error occurred.";
+              : "Couldn't finish building this trip. Try again.";
           setErrorMessage(msg);
         }
       };
@@ -216,7 +216,7 @@ export function ChatItineraryClient({
       setErrorMessage(
         err instanceof Error
           ? err.message
-          : "Network error while streaming day cards."
+          : "Connection lost while building your trip."
       );
     } finally {
       setIsStreaming(false);
@@ -224,14 +224,13 @@ export function ChatItineraryClient({
   };
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[560px] flex-col gap-4 px-4 py-6">
+    <main className="mx-auto flex min-h-screen w-full max-w-[520px] flex-col gap-5 px-4 py-8">
       <header className="flex flex-col gap-1">
-        <h1 className="text-[18px]/[24px] font-semibold text-[#222222]">
+        <h1 className="text-[22px]/[26px] font-semibold tracking-[-0.02em] text-[#222222]">
           Kyoto Trip Chat
         </h1>
-        <p className="text-[13px]/[18px] font-normal text-[#6A6A6A]">
-          Grounded strictly in the 14 Dec 2026 Kyoto snapshot ({snapshotMinDate}{" "}
-          to {snapshotMaxDate}). Day cards stream as NDJSON one at a time.
+        <p className="text-[14px]/[20px] font-normal text-[#6A6A6A]">
+          Include your dates (15–23 Dec 2026), guests, and a Kyoto neighborhood.
         </p>
       </header>
 
@@ -240,27 +239,27 @@ export function ChatItineraryClient({
         className="rounded-xl bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
       >
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <label className="flex flex-col gap-1">
-            <span className="text-[13px]/[18px] font-normal text-[#6A6A6A]">
-              Message
+          <label className="flex flex-col gap-1.5">
+            <span className="text-[13px]/[18px] font-medium text-[#222222]">
+              Trip request
             </span>
             <textarea
               ref={messageRef}
               rows={3}
               value={userMessage}
               onChange={(e) => setUserMessage(e.target.value)}
-              placeholder="e.g. Two of us in Gion 15-17 Dec, we want temples and a cheap machiya"
+              placeholder="Two of us in Gion, 15–17 Dec — temples and a machiya"
               required
-              className="rounded-lg border border-[#DDDDDD] bg-white px-3 py-2 text-[15px]/[20px] text-[#222222] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF385C]"
+              className="resize-none rounded-lg border border-[#DDDDDD] bg-white px-3 py-2.5 text-[15px]/[20px] text-[#222222] placeholder:text-[#6A6A6A] focus:border-2 focus:border-[#222222] focus:outline-none"
             />
           </label>
 
           <button
             type="submit"
             disabled={isStreaming}
-            className="min-h-[44px] w-full rounded-lg bg-[#FF385C] px-4 py-2 text-[15px]/[20px] font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF385C] focus-visible:ring-offset-2 disabled:opacity-60"
+            className="min-h-[48px] w-full rounded-lg bg-[#FF385C] px-6 py-3 text-[16px]/[20px] font-medium text-white transition-colors active:bg-[#E00B41] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF385C] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-[#FFD1DA]"
           >
-            {isStreaming ? "Streaming day cards..." : "Stream day cards"}
+            {isStreaming ? "Planning…" : "Plan trip"}
           </button>
         </form>
       </section>
@@ -268,7 +267,7 @@ export function ChatItineraryClient({
       {errorMessage && (
         <div
           role="alert"
-          className="rounded-xl border border-[#DDDDDD] bg-white p-4 text-[13px]/[18px] text-[#E00B41] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+          className="rounded-xl border border-[#DDDDDD] bg-white p-4 text-[14px]/[20px] text-[#C13515]"
         >
           {errorMessage}
         </div>
@@ -280,9 +279,8 @@ export function ChatItineraryClient({
           className="rounded-xl border border-dashed border-[#DDDDDD] bg-[#F7F7F7] p-4 text-[13px]/[18px] text-[#6A6A6A]"
         >
           <p className="font-medium text-[#222222]">
-            {rejectedWarnings.length} invalid line
-            {rejectedWarnings.length === 1 ? "" : "s"} rejected by snapshot
-            validator
+            Skipped {rejectedWarnings.length} invalid{" "}
+            {rejectedWarnings.length === 1 ? "entry" : "entries"}
           </p>
           <ul className="mt-1 list-disc pl-4">
             {rejectedWarnings.slice(0, 3).map((warning, idx) => (
@@ -299,7 +297,7 @@ export function ChatItineraryClient({
       )}
 
       <section
-        aria-label="Streamed itinerary day cards"
+        aria-label="Itinerary day cards"
         aria-live="polite"
         className="flex flex-col gap-4"
       >

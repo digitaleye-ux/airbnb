@@ -66,8 +66,9 @@ Strict day card rules:
    listing_type, listing_id, category, name, short_description, price, price_basis
 7. Each experience object (0 to 3 experiences per day, non-overlapping times when possible) MUST include ONLY these 12 keys:
    listing_type, listing_id, category, name, short_description, price, price_basis, max_guests, duration_hours, start_time, review_count, rating
-8. Keep start_time (HH:MM) and duration_hours exact from the row for experiences. Allow rating to be null when blank in the CSV; never fabricate a rating.
-9. If no stay qualifies for a day's neighborhood, guest count, and dates, output this exact empty day card line:
+8. Never repeat the same experience listing_id across multiple days of the trip. Use each experience at most once across all days; if no unused qualifying experiences remain for a day, output "experiences": [].
+9. Keep start_time (HH:MM) and duration_hours exact from the row for experiences. Allow rating to be null when blank in the CSV; never fabricate a rating.
+10. If no stay qualifies for a day's neighborhood, guest count, and dates, output this exact empty day card line:
    {"status":"empty","date":"YYYY-MM-DD","trip_start":"${params.tripStart}","trip_end":"${params.tripEnd}","neighborhood":"${params.neighborhood && params.neighborhood !== "ALL" ? params.neighborhood : "Kyoto"}","message":"${EMPTY_STAY_MESSAGE}","stay":null,"experiences":[]}
 
 Eligible snapshot rows (already filtered for trip_start >= available_from, trip_end <= available_to, max_guests >= ${params.guests}${params.neighborhood && params.neighborhood !== "ALL" ? `, neighborhood === "${params.neighborhood}"` : ""}):
@@ -212,6 +213,7 @@ export async function POST(request: Request): Promise<Response> {
     async start(controller) {
       let buffer = "";
       let emittedCount = 0;
+      const usedExperienceIds = new Set<string>();
 
       const emitLine = (rawLine: string) => {
         const trimmed = rawLine.trim();
@@ -220,9 +222,23 @@ export async function POST(request: Request): Promise<Response> {
           const parsedJson = JSON.parse(trimmed);
           const checked = DayCardSchema.safeParse(parsedJson);
           if (checked.success) {
+            let outputCard = checked.data;
+            if (outputCard.status === "filled") {
+              const uniqueExperiences = outputCard.experiences.filter((exp) => {
+                if (usedExperienceIds.has(exp.listing_id)) {
+                  return false;
+                }
+                usedExperienceIds.add(exp.listing_id);
+                return true;
+              });
+              outputCard = {
+                ...outputCard,
+                experiences: uniqueExperiences,
+              };
+            }
             emittedCount++;
             controller.enqueue(
-              encoder.encode(`${JSON.stringify(checked.data)}\n`)
+              encoder.encode(`${JSON.stringify(outputCard)}\n`)
             );
           } else {
             const detail = checked.error.issues

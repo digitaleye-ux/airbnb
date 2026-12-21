@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kyoto Trip Chat — Streamed Day Cards",
+  title: "Kyoto Trip Chat",
   description:
-    "NDJSON streaming Kyoto itinerary day cards grounded strictly in Kyoto Eval Listings, 14 December 2026 Snapshot.csv.",
+    "Day-by-day Kyoto itineraries built from verified stays and experiences, 15–23 Dec 2026.",
 };
 
 export default function RootLayout({
