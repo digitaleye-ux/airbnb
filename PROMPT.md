@@ -17,3 +17,8 @@ Use only `Airbnb Kyoto Stays and Experiences Snapshot.csv` as your sole source o
 ## Streaming Instruction
 
 Stream Mei's three day cards one complete card at a time in order (Day 1, then Day 2, then Day 3) as newline-delimited JSON (NDJSON) — one valid day-card object per line, flushed immediately as soon as each day is ready. Do not wait to finish all three days, do not wrap them in a JSON array, and do not output markdown fences or extra text between cards.
+
+## Loading Placeholder
+
+Before each day card arrives, render its own full-height white skeleton placeholder (`rounded-xl`, `p-4`, card shadow, `aria-busy="true"`, inside an `aria-live="polite"` list) using `#DDDDDD` `rounded-lg` bars with `animate-pulse motion-reduce:animate-none` (no single trip-wide spinner): show `Day N` as real text in the header (with the date as text if known, otherwise a skeleton bar) and an `18px` bar for the neighborhood; place a muted stay block (`bg-[#F7F7F7] rounded-lg p-3`) containing a `20px` name bar and a `24px` price/chip bar; follow with 3 experience rows of `20px` and `24px` bars spaced `12px` apart; and never show any sample name, price, ID (not even greyed), or images.
+
