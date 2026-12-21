@@ -21,6 +21,8 @@ Zod schema, validated sample day, prompt note, and Mei's three-day Kyoto cards (
 - `mei-days.ts` — Validates and generates Mei's 3-day Kyoto itinerary (`2026-11-28` to `2026-11-30`) across Gion, Higashiyama, and Arashiyama as newline-delimited JSON.
 - `mei-three-day-cards.ndjson` — Mei's three schema-valid day cards (one complete JSON object per line, Day 1 → Day 2 → Day 3).
 - `PROMPT.md` — Full prompt note including the sole-source rule, CSV-grounded day card rules, and NDJSON streaming instruction.
+- `chat-route.ts` — Streaming chat route using Vercel AI SDK (`ai`) + `@openrouter/ai-sdk-provider` pointed at OpenRouter's free model (`OPENROUTER_MODEL`, default `openrouter/free`), reading `OPENROUTER_API_KEY` from local `.env` and validating each streamed NDJSON day card against `createDayCardSchema` before emitting it.
+- `.env.example` — Template containing `OPENROUTER_API_KEY=` (`.env` itself is gitignored and never committed).
 
 ## Run Verification
 
@@ -28,4 +30,5 @@ Zod schema, validated sample day, prompt note, and Mei's three-day Kyoto cards (
 npm install
 npm run verify
 npm run verify:mei
+npm run chat
 ```
